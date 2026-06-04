@@ -26,7 +26,7 @@ HEADERS = {
 
 BASE_URL = "https://www.amazon.in/s?k=laptop&page={page}"
 
-TOTAL_PAGES = 3
+TOTAL_PAGES = 6
 
 
 def scrape_page(url, page_num):
@@ -63,9 +63,8 @@ def scrape_page(url, page_num):
             continue
 
         # check for ad or sponser
-        
-        component_type = i.get("data-component-type", "")
-        result_type = "Sponsored" if component_type == "sp-sponsored-result" else "Organic"
+        sponsored_tag = i.find("span", string=lambda t: t and "Sponsored" in t)
+        result_type = "Sponsored" if sponsored_tag else "Organic"
 
         # fetcing title 
         title = "N/A"
@@ -147,7 +146,7 @@ def main():
 
     fieldnames = ["Title", "Rating", "Price", "Image", "Result_Type"]
 
-    with open(filename, "w", newline="", encoding="utf-8") as csvfile:
+    with open(filename, "w", newline="", encoding="utf-8-sig") as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()          #adding col names
         writer.writerows(all_products)  # adding prodct details

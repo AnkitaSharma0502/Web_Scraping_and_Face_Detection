@@ -20,7 +20,7 @@ pip install -r requirements.txt
 python Task1.py
 ```
 
-The script goes through 3 pages of Amazon laptop search results and saves everything to a file named `amazon.in_YYYYMMDD_HHMMSS.csv` in the same folder.
+The script goes through 6 pages of Amazon laptop search results and saves everything to a file named `amazon.in_YYYYMMDD_HHMMSS.csv` in the same folder.
 
 ---
 
