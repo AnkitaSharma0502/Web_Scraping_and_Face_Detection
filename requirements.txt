@@ -1,0 +1,14 @@
+#task 1
+beautifulsoup4
+lxml
+requests
+
+#task2
+
+fastapi
+uvicorn
+python-multipart
+deepface
+tf-keras
+opencv-python
+numpy
